@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Us Wireframe</title>
+  <style>
+    :root {
+      --paper: #fbf8ed;
+      --ink: #3e3e38;
+      --muted: #78776f;
+      --line: #4e4e47;
+      --soft-line: rgba(62, 62, 56, 0.36);
+      --note: #ef5959;
+      --ghost: #e5e9ef;
+      --ghost-strong: #d4dbe4;
+      --whatsapp: #25d366;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Comic Sans MS", "Trebuchet MS", Arial, sans-serif;
+      font-size: 14px;
+      letter-spacing: 0;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        radial-gradient(circle at 18% 9%, rgba(255,255,255,0.72), transparent 22rem),
+        var(--paper);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    .page {
+      width: min(1020px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 22px 0 48px;
+    }
+
+    .top-note {
+      margin: 0 auto 38px;
+      width: max-content;
+      padding: 4px 10px;
+      color: var(--note);
+      border: 1px solid rgba(239, 89, 89, 0.45);
+      font-size: 11px;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.4);
+    }
+
+    .annotation {
+      color: var(--note);
+      font-size: 11px;
+      line-height: 1;
+      text-transform: uppercase;
+      margin: 0 0 8px;
+    }
+
+    .center-note {
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .section {
+      position: relative;
+      margin-top: 34px;
+      padding-top: 32px;
+    }
+
+    .section::before,
+    .header-wrap::before,
+    .footer::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 7px;
+      background:
+        linear-gradient(135deg, transparent 0 42%, var(--soft-line) 43% 48%, transparent 49% 100%) 0 0 / 32px 7px repeat-x,
+        linear-gradient(45deg, transparent 0 42%, var(--soft-line) 43% 48%, transparent 49% 100%) 10px 0 / 32px 7px repeat-x;
+      opacity: 0.95;
+    }
+
+    .sketch {
+      border: 1.5px solid var(--line);
+      background: rgba(255,255,255,0.16);
+      box-shadow: 1px 1px 0 rgba(62, 62, 56, 0.18);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      padding: 0 19px;
+      border: 1.5px solid var(--line);
+      background: rgba(255,255,255,0.18);
+      color: #2f2f2a;
+      font-size: 12px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn.small {
+      min-height: 32px;
+      padding: 0 16px;
+      font-size: 11px;
+      text-transform: none;
+    }
+
+    .title {
+      margin: 0 0 20px;
+      text-align: center;
+      font-size: 17px;
+      font-weight: 400;
+    }
+
+    .line,
+    .line-sm,
+    .line-xs {
+      display: block;
+      height: 8px;
+      background: var(--ghost);
+    }
+
+    .line-sm {
+      height: 6px;
+    }
+
+    .line-xs {
+      height: 4px;
+    }
+
+    .hatch {
+      position: relative;
+      overflow: hidden;
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          transparent 0 9px,
+          rgba(62, 62, 56, 0.12) 10px 11px
+        ),
+        rgba(255,255,255,0.12);
+    }
+
+    .camera {
+      position: absolute;
+      inset: 50% auto auto 50%;
+      width: 34px;
+      height: 24px;
+      transform: translate(-50%, -50%);
+      border: 1px solid #9a9a91;
+      background: rgba(255,255,255,0.28);
+    }
+
+    .camera::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: -5px;
+      width: 10px;
+      height: 6px;
+      border: 1px solid #9a9a91;
+      border-bottom: 0;
+      background: rgba(255,255,255,0.24);
+    }
+
+    .camera::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      top: 6px;
+      width: 9px;
+      height: 9px;
+      border: 1px solid #9a9a91;
+      border-radius: 50%;
+    }
+
+    .header-wrap {
+      position: relative;
+      padding-top: 0;
+    }
+
+    .header-labels {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 7px;
+    }
+
+    .navbar {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      min-height: 52px;
+      padding: 10px 12px;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      font-size: 12px;
+    }
+
+    .logo {
+      width: 36px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+    }
+
+    .nav-links {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: clamp(14px, 3vw, 32px);
+      color: #20201d;
+      font-size: 11px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .hero-copy {
+      display: grid;
+      align-content: center;
+      min-height: 252px;
+      padding: 24px;
+    }
+
+    .hero-copy h1 {
+      margin: 0 0 17px;
+      max-width: 430px;
+      font-size: clamp(27px, 5vw, 46px);
+      line-height: 1.08;
+      font-weight: 400;
+    }
+
+    .hero-copy p {
+      margin: 0 0 22px;
+      max-width: 425px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .hero-visual {
+      min-height: 252px;
+    }
+
+    .hero-caption {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: var(--muted);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .conversion-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .form-card {
+      padding: 22px;
+    }
+
+    .form-card h2,
+    .info-card h2,
+    .hours-card h2,
+    .social-card h2 {
+      margin: 0 0 15px;
+      font-size: 16px;
+      font-weight: 400;
+    }
+
+    .lead-form {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      min-height: 38px;
+      border: 1.5px solid var(--line);
+      border-radius: 0;
+      padding: 9px 10px;
+      background: rgba(255,255,255,0.2);
+      color: var(--ink);
+      outline: none;
+      box-shadow: 1px 1px 0 rgba(62, 62, 56, 0.12);
+    }
+
+    .field textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .submit-row {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 2px;
+    }
+
+    .submit-row p {
+      margin: 0;
+      max-width: 330px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .side-stack {
+      display: grid;
+      gap: 18px;
+    }
+
+    .info-card,
+    .hours-card,
+    .social-card {
+      padding: 18px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .contact-item {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      align-items: start;
+      gap: 12px;
+    }
+
+    .contact-icon {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .contact-item strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 12px;
+      font-weight: 400;
+    }
+
+    .contact-item span,
+    .contact-item a,
+    .hours-card p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .wa-item {
+      padding: 10px;
+      border: 1.5px solid var(--whatsapp);
+      background: rgba(37, 211, 102, 0.08);
+    }
+
+    .wa-item .contact-icon {
+      border-color: var(--whatsapp);
+      color: #168e45;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(78, 78, 71, 0.24);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .hours-row:last-of-type {
+      border-bottom: 0;
+    }
+
+    .hours-card p {
+      margin: 14px 0 0;
+    }
+
+    .map-wrap {
+      min-height: 340px;
+      padding: 14px;
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 315px;
+      border: 1.5px solid var(--line);
+      filter: grayscale(1) contrast(0.95);
+      background: var(--ghost);
+    }
+
+    .social-links {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .social-links a {
+      min-height: 58px;
+      display: grid;
+      place-items: center;
+      padding: 8px;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .social-links a:first-child {
+      border-color: #d46b86;
+      background: rgba(212, 107, 134, 0.08);
+    }
+
+    .footer {
+      position: relative;
+      margin-top: 36px;
+      padding-top: 34px;
+    }
+
+    .footer-box {
+      min-height: 142px;
+      padding: 22px 20px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.7fr 0.8fr 0.8fr;
+      gap: 42px;
+    }
+
+    .footer-logo {
+      width: 46px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      font-size: 10px;
+    }
+
+    .footer-col h3 {
+      margin: 0 0 14px;
+      font-size: 12px;
+      font-weight: 400;
+    }
+
+    .footer-col .line-sm {
+      width: 86%;
+      margin-bottom: 7px;
+    }
+
+    .footer-col .line-xs {
+      width: 58%;
+      margin-bottom: 6px;
+    }
+
+    .floating-wa {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 20;
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      border: 1.5px solid #168e45;
+      border-radius: 50%;
+      background: var(--whatsapp);
+      color: white;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.28);
+      font-size: 11px;
+      text-align: center;
+      line-height: 1.05;
+    }
+
+    @media (max-width: 780px) {
+      .page {
+        width: min(100% - 22px, 1020px);
+        padding-top: 14px;
+      }
+
+      .navbar {
+        grid-template-columns: 1fr auto;
+      }
+
+      .nav-links {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+      }
+
+      .hero,
+      .conversion-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .lead-form,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .submit-row {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .submit-row .btn {
+        width: 100%;
+      }
+
+      .social-links {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .top-note {
+        margin-bottom: 26px;
+      }
+
+      .navbar {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .brand {
+        justify-content: space-between;
+      }
+
+      .nav-links {
+        gap: 12px;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .hero-copy {
+        min-height: 220px;
+        padding: 18px;
+      }
+
+      .hero-visual {
+        min-height: 190px;
+      }
+
+      .map-frame {
+        height: 260px;
+      }
+
+      .floating-wa {
+        right: 14px;
+        bottom: 14px;
+        width: 54px;
+        height: 54px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="blog-wireframe.css">
+</head>
+<body>
+  <main class="page">
+    <p class="top-note">Page 8 - Contact Us</p>
+
+    <header class="header-wrap">
+      <div class="header-labels">
+        <p class="annotation">Header / Navigation</p>
+        <p class="annotation">Contact Page</p>
+      </div>
+      <nav class="navbar sketch" aria-label="Primary navigation wireframe">
+        <a class="brand" href="interior-home-wireframe.html">
+          <span class="logo sketch">Logo</span>
+          <span>Tag Line</span>
+        </a>
+        <div class="nav-links">
+          <a href="interior-home-wireframe.html">Home</a>
+          <a href="projects.html">Projects</a>
+          <a href="interior-home-wireframe.html#categories">Collection</a>
+          <a href="interior-home-wireframe.html#services">Services</a>
+          <a href="about.html">About</a>
+          <a href="showroom.html">Showroom</a>
+          <a href="blog.html">Blog</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <a class="btn small" href="contact.html">Book Now</a>
+      </nav>
+    </header>
+
+    <section class="section">
+      <p class="annotation">Hero Section / Premium Intent</p>
+      <div class="hero">
+        <div class="hero-copy sketch">
+          <h1>Let's Build Something Beautiful Together</h1>
+          <p>Get guidance for marble, granite, quartz, tiles, and custom stone work with a solution shaped around your space, taste, and project goals.</p>
+          <a class="btn" href="#enquiry">Start Enquiry</a>
+        </div>
+        <div class="hero-visual hatch sketch">
+          <span class="camera"></span>
+          <span class="hero-caption">Real project / stone texture background</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="enquiry">
+      <p class="annotation">Contact Form / Core Conversion</p>
+      <h1 class="title">Tell Us About Your Project</h1>
+      <div class="conversion-grid">
+        <form class="form-card sketch">
+          <h2>Submit Enquiry</h2>
+          <div class="lead-form">
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" placeholder="Your name">
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com">
+            </div>
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" placeholder="+91">
+            </div>
+            <div class="field">
+              <label for="iam">I Am A</label>
+              <select id="iam" name="iam">
+                <option>Interior Designer</option>
+                <option>Architect</option>
+                <option>Builder</option>
+                <option>Homeowner</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="interest">Interested In</label>
+              <select id="interest" name="interest">
+                <option>Marble</option>
+                <option>Granite</option>
+                <option>Quartz</option>
+                <option>Tiles</option>
+                <option>Custom Work</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="project">Project Type</label>
+              <select id="project" name="project">
+                <option>Residential</option>
+                <option>Commercial</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="budget">Budget Range</label>
+              <select id="budget" name="budget">
+                <option>Below Rs. 1 lakh</option>
+                <option>Rs. 1 lakh - Rs. 3 lakh</option>
+                <option>Rs. 3 lakh - Rs. 7 lakh</option>
+                <option>Rs. 7 lakh - Rs. 15 lakh</option>
+                <option>Rs. 15 lakh+</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Share size, stone type, project timeline, or visit plans"></textarea>
+            </div>
+            <div class="submit-row">
+              <p>Clean lead capture with qualifying fields for serious marble, stone, tile, and custom work enquiries.</p>
+              <button class="btn" type="button">Submit Enquiry</button>
+            </div>
+          </div>
+        </form>
+
+        <aside class="side-stack" aria-label="Quick contact details">
+          <section class="info-card sketch">
+            <p class="annotation">Quick Contact Info</p>
+            <h2>Reach Us Directly</h2>
+            <div class="contact-list">
+              <div class="contact-item">
+                <span class="contact-icon">P</span>
+                <div>
+                  <strong>Phone</strong>
+                  <a href="tel:+91XXXXXXXXXX">+91 XXXXX XXXXX</a>
+                </div>
+              </div>
+              <div class="contact-item wa-item">
+                <span class="contact-icon">WA</span>
+                <div>
+                  <strong>WhatsApp</strong>
+                  <a href="https://wa.me/?text=Hi%2C%20I%27m%20interested%20in%20your%20stone%20collection">Hi, I'm interested in your stone collection</a>
+                </div>
+              </div>
+              <div class="contact-item">
+                <span class="contact-icon">@</span>
+                <div>
+                  <strong>Email</strong>
+                  <a href="mailto:hello@example.com">hello@example.com</a>
+                </div>
+              </div>
+              <div class="contact-item">
+                <span class="contact-icon">A</span>
+                <div>
+                  <strong>Address</strong>
+                  <span>D, 504/1, Chetla Rd, Alipore, Kolkata, WB 700027</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="hours-card sketch">
+            <p class="annotation">Working Hours</p>
+            <h2>Showroom Visit</h2>
+            <div class="hours-row">
+              <span>Mon - Sat</span>
+              <span>10:00 AM - 7:00 PM</span>
+            </div>
+            <div class="hours-row">
+              <span>Sunday</span>
+              <span>By appointment</span>
+            </div>
+            <p>Visit showroom during working hours for material selection and consultation.</p>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <p class="annotation">Google Map / Location Trust</p>
+      <h2 class="title">Find Our Showroom</h2>
+      <div class="map-wrap sketch">
+        <iframe
+          class="map-frame"
+          title="Showroom location map"
+          src="https://www.google.com/maps?q=D%2C%20504%2F1%2C%20Chetla%20Rd%2C%20Alipore%2C%20Kolkata%2C%20WB%20700027&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+      <p class="annotation center-note">Pin clearly visible / Drive walk-ins</p>
+    </section>
+
+    <section class="section">
+      <p class="annotation">Social Media Links</p>
+      <h2 class="title">Explore More Work</h2>
+      <div class="social-card sketch">
+        <div class="social-links">
+          <a class="sketch" href="#" aria-label="Instagram">Instagram</a>
+          <a class="sketch" href="#" aria-label="Facebook">Facebook</a>
+          <a class="sketch" href="#" aria-label="LinkedIn">LinkedIn</a>
+          <a class="sketch" href="#" aria-label="YouTube">YouTube</a>
+        </div>
+      </div>
+      <p class="annotation center-note">Instagram most important for visuals</p>
+    </section>
+
+    <footer class="footer">
+      <p class="annotation">Footer</p>
+      <div class="footer-box sketch">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <div class="footer-logo sketch">Logo</div>
+            <span class="line-sm"></span>
+            <span class="line-sm" style="width:66%;"></span>
+          </div>
+          <div class="footer-col">
+            <h3>Links</h3>
+            <span class="line-xs"></span>
+            <span class="line-xs"></span>
+            <span class="line-xs"></span>
+          </div>
+          <div class="footer-col">
+            <h3>Services</h3>
+            <span class="line-xs"></span>
+            <span class="line-xs"></span>
+            <span class="line-xs"></span>
+          </div>
+          <div class="footer-col">
+            <h3>Contact</h3>
+            <span class="line-sm"></span>
+            <span class="line-xs"></span>
+            <span class="line-xs"></span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <a class="floating-wa" href="https://wa.me/?text=Hi%2C%20I%27m%20interested%20in%20your%20stone%20collection" aria-label="Chat on WhatsApp">
+    WA<br>Chat
+  </a>
+</body>
+</html>
